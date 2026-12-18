@@ -40,8 +40,13 @@ Parents have full control through a **math-gated dashboard** where they can sele
 - **Instant Audio Pronunciation** — Tap any word card with tactile bounce animation to hear it clearly via Android's Text-to-Speech (TTS)
 - **Self-Paced Exploration** — Allows kids to familiarize themselves with vocabulary before practicing
 
-### 🎮 Games Mode (Coming Soon)
-- Fun upcoming mini-games, flashcard challenges, and timed popcorn-popping games to reinforce sight word mastery
+### 🎮 Games
+- **Games Hub** — a menu of sight-word games, starting with the Sentence Game
+- **📝 Sentence Game (fill-in-the-blank):**
+  - Choose a round length (**5**, **10**, or **All** active words)
+  - Each sentence is read aloud automatically, with a **"Hear Again"** button
+  - Tap the missing sight word from 4 choices, hear the full sentence read back, and earn a ⭐ celebration
+  - A sentence for every one of the 220 Dolch words, using only the words the parent has turned on
 
 ### 🎤 Speech-Powered Practice
 - **Hold-to-talk microphone button** — press and hold to speak, release to submit
@@ -49,13 +54,6 @@ Parents have full control through a **math-gated dashboard** where they can sele
 - **Animated star celebration** (⭐) on correct answers
 - **Encouraging feedback** on incorrect attempts — never punishing, always supportive
 - **"Pass for now 🍿" button** to skip a tough word and come back to it later
-
-### 📖 Learn Mode & 🎮 Games
-- **Learn Words:** Tap any active sight word to hear it pronounced aloud via Android Text-to-Speech
-- **Games Hub → Sentence Game:**
-  - Choose a round length (**5**, **10**, or **All** active words)
-  - App automatically reads each fill-in-the-blank sentence aloud (with a **"Hear Again"** button)
-  - Tap the missing sight word from 4 choices to complete the sentence, hear the full sentence read back, and earn a ⭐ celebration
 
 ### 📚 220 Dolch Words by Grade Level
 All words are organized by the **Dolch Word List in Order of Frequency**:
@@ -104,7 +102,8 @@ All words are organized by the **Dolch Word List in Order of Frequency**:
 | **Navigation** | Jetpack Navigation Compose |
 | **Architecture** | Single-Activity with Composable screens |
 | **Min SDK** | 26 (Android 8.0 Oreo) |
-| **Target SDK** | 34 (Android 14) |
+| **Target SDK** | 36 (Android 16) |
+| **Text-to-Speech** | Android `TextToSpeech` API (Learn mode & Sentence Game) |
 
 ---
 
@@ -114,9 +113,12 @@ All words are organized by the **Dolch Word List in Order of Frequency**:
 PopcornWords/
 ├── app/src/main/
 │   ├── java/com/example/popcornwords/
-│   │   ├── MainActivity.kt              # Main Menu, Practice, Learn, and Parent Dashboard
+│   │   ├── MainActivity.kt              # Navigation, Main Menu, Practice, and Parent Dashboard
 │   │   ├── GamesScreens.kt              # Games Menu & Sentence Game (TTS fill-in-the-blank)
 │   │   ├── PopcornWordsApplication.kt    # App startup & database seeding
+│   │   ├── ui/
+│   │   │   ├── LearnScreen.kt            # Learn mode (tap-to-hear word cards)
+│   │   │   └── theme/                    # Material 3 colors, typography, theme
 │   │   └── data/
 │   │       ├── AppDatabase.kt            # Room database configuration
 │   │       ├── WordDao.kt                # Data access queries
