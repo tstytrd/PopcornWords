@@ -7,13 +7,13 @@ plugins {
 
 android {
     namespace = "com.example.popcornwords"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.popcornwords"
+        applicationId = "com.tstytrd.popcornwords"
         minSdk = 26
-        targetSdk = 34
-        versionCode = 2
+        targetSdk = 36
+        versionCode = 3
         versionName = "2.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

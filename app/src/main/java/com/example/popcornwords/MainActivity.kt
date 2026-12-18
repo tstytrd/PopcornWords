@@ -46,6 +46,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -73,6 +76,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, window.decorView).apply {
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             requestPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
         }
@@ -88,8 +97,13 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             PopcornWordsTheme {
-                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    AppNavigation(speechRecognizer, wordDao, tts)
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    Box(modifier = Modifier.fillMaxSize().displayCutoutPadding()) {
+                        AppNavigation(speechRecognizer, wordDao, tts)
+                    }
                 }
             }
         }
@@ -113,7 +127,8 @@ fun AppNavigation(speechRecognizer: SpeechRecognizer, wordDao: WordDao, tts: Tex
         composable("main_menu")        { MainMenuScreen(navController, wordDao) }
         composable("practice")         { PracticeScreen(speechRecognizer, navController, wordDao) }
         composable("learn")            { LearnScreen(navController, wordDao, tts) }
-        composable("games")            { GamesComingSoonScreen(navController) }
+        composable("games")            { GamesMenuScreen(navController) }
+        composable("sentence_game")    { SentenceGameScreen(navController, wordDao) }
         composable("parent_dashboard") { ParentDashboardScreen(navController, wordDao) }
     }
 }

@@ -50,6 +50,13 @@ Parents have full control through a **math-gated dashboard** where they can sele
 - **Encouraging feedback** on incorrect attempts — never punishing, always supportive
 - **"Pass for now 🍿" button** to skip a tough word and come back to it later
 
+### 📖 Learn Mode & 🎮 Games
+- **Learn Words:** Tap any active sight word to hear it pronounced aloud via Android Text-to-Speech
+- **Games Hub → Sentence Game:**
+  - Choose a round length (**5**, **10**, or **All** active words)
+  - App automatically reads each fill-in-the-blank sentence aloud (with a **"Hear Again"** button)
+  - Tap the missing sight word from 4 choices to complete the sentence, hear the full sentence read back, and earn a ⭐ celebration
+
 ### 📚 220 Dolch Words by Grade Level
 All words are organized by the **Dolch Word List in Order of Frequency**:
 
@@ -78,10 +85,11 @@ All words are organized by the **Dolch Word List in Order of Frequency**:
 - **Reset button** to restore all 220 original Dolch words
 - **Multi-select deletion** with floating action button
 
-### 🌗 Dark Mode Support
+### 🌗 Dark Mode & Full-Screen UI
 - Full Material 3 dynamic theming
 - High-contrast colors optimized for both light and dark modes
 - Responsive font sizing that adapts to word length
+- Immersive full-screen mode with display cutout (punch-hole) safe padding
 
 ---
 
@@ -106,13 +114,15 @@ All words are organized by the **Dolch Word List in Order of Frequency**:
 PopcornWords/
 ├── app/src/main/
 │   ├── java/com/example/popcornwords/
-│   │   ├── MainActivity.kt              # All UI screens (Main Menu, Practice, Parent Dashboard)
+│   │   ├── MainActivity.kt              # Main Menu, Practice, Learn, and Parent Dashboard
+│   │   ├── GamesScreens.kt              # Games Menu & Sentence Game (TTS fill-in-the-blank)
 │   │   ├── PopcornWordsApplication.kt    # App startup & database seeding
 │   │   └── data/
 │   │       ├── AppDatabase.kt            # Room database configuration
 │   │       ├── WordDao.kt                # Data access queries
 │   │       ├── WordEntity.kt             # Word schema (word, grade, enabled, tricky, stats)
-│   │       └── DolchWordsData.kt         # Complete 220 Dolch words by grade
+│   │       ├── DolchWordsData.kt         # Complete 220 Dolch words by grade
+│   │       └── DolchSentencesData.kt     # Fill-in-the-blank sentences for all 220 Dolch words
 │   ├── res/
 │   │   ├── drawable/
 │   │   │   └── popcorn_logo.jpg          # App logo (in-app display)
