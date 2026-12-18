@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/github/v/release/tstytrd/PopcornWords?style=flat-square&color=orange" alt="Latest Release" /></a>
-  <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/badge/Download-APK%20(v2.1.0)-success?style=flat-square&logo=android" alt="Download APK" /></a>
+  <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/badge/Download-APK%20(v2.2.0)-success?style=flat-square&logo=android" alt="Download APK" /></a>
 </p>
 
 <p align="center">
