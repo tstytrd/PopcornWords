@@ -61,7 +61,13 @@ Past releases (`v1.0.0`, `v2.1.0`) followed these steps; repeat them for each ne
 3. **APK:** build and copy the APK to `releases/popcorn-words-vX.Y.Z.apk` (committed to the repo).
 4. **Commit** with a Conventional Commits message. Release commits use the version as scope: `feat(vX.Y.Z): <summary>`. Others use `feat:`, `fix:`, `docs:` or `chore:`.
 5. **Tag** `vX.Y.Z` on the release commit and push the commit and the tag.
-6. **GitHub release** (in the browser; `gh` CLI isn't installed): title `Popcorn Words vX.Y.Z`, tag `vX.Y.Z`, mark as Latest, attach the APK. Body format:
+6. **GitHub release** with the GitHub CLI (`gh`, signed in as `tstytrd`; it isn't the git credential helper, so git pushes keep using the saved Windows git login). If `gh` isn't on PATH in an older shell, it's at `$env:LOCALAPPDATA\Microsoft\WinGet\Packages\GitHub.cli_*\bin\gh.exe`. Write the notes to a temp file outside the repo, then:
+
+   ```powershell
+   gh release create vX.Y.Z releases/popcorn-words-vX.Y.Z.apk -R tstytrd/PopcornWords --verify-tag --title "Popcorn Words vX.Y.Z" --notes-file <notes.md> --latest
+   ```
+
+   Body format:
 
    ```markdown
    ## 🍿 Popcorn Words vX.Y.Z
