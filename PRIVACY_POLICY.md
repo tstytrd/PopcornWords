@@ -1,6 +1,6 @@
 # Privacy Policy for Popcorn Words
 
-**Last Updated:** November 17, 2026
+**Last Updated:** December 21, 2026
 
 Popcorn Words ("we," "our," or "the app") is committed to protecting the privacy of children, parents, and educators. This Privacy Policy explains our privacy practices regarding the Popcorn Words Android mobile application.
 
@@ -60,4 +60,4 @@ We may periodically update this Privacy Policy. Any updates will be posted on th
 If you have any questions, concerns, or requests regarding this Privacy Policy or Popcorn Words, please contact us at:
 
 - **Developer:** Popcorn Words Team
-- **Email:** jfuent2@gmail.com
+- **Email:** jfuent2@proton.me
