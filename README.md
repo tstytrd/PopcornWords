@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/github/v/release/tstytrd/PopcornWords?style=flat-square&color=orange" alt="Latest Release" /></a>
-  <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/badge/Download-APK%20(v2.2.0)-success?style=flat-square&logo=android" alt="Download APK" /></a>
+  <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/badge/Download-APK%20(v2.3.0)-success?style=flat-square&logo=android" alt="Download APK" /></a>
 </p>
 
 <p align="center">
@@ -41,12 +41,18 @@ Parents have full control through a **math-gated dashboard** where they can sele
 - **Self-Paced Exploration** — Allows kids to familiarize themselves with vocabulary before practicing
 
 ### 🎮 Games
-- **Games Hub** — a menu of sight-word games, starting with the Sentence Game
+- **Games Hub** — a menu of sight-word games: the Sentence Game and Sound Match
 - **📝 Sentence Game (fill-in-the-blank):**
   - Choose a round length (**5**, **10**, or **All** active words)
   - Each sentence is read aloud automatically, with a **"Hear Again"** button
-  - Tap the missing sight word from 4 choices, hear the full sentence read back, and earn a ⭐ celebration
+  - Tap the missing sight word from 4 choices, hear a success chime and the full sentence read back, and earn a ⭐ celebration
   - A sentence for every one of the 220 Dolch words, using only the words the parent has turned on
+- **🔊 Sound Match (listen-and-match):**
+  - 5 speakers on the left, 5 spelled-out words on the right
+  - Tap a speaker to hear a word, then tap its spelling — each correct pair lights up in its own color with a ✓ and a chime
+  - Wrong picks get a gentle shake and an encouraging "Try another word", never a penalty
+  - Sound-alike words (like *to / two* or *no / know*) never appear on the same board
+  - Match all 5 for a ⭐ celebration, then play again with a fresh board
 
 ### 🎤 Speech-Powered Practice
 - **Hold-to-talk microphone button** — press and hold to speak, release to submit
@@ -115,9 +121,11 @@ PopcornWords/
 │   ├── java/com/example/popcornwords/
 │   │   ├── MainActivity.kt              # Navigation, Main Menu, Practice, and Parent Dashboard
 │   │   ├── GamesScreens.kt              # Games Menu & Sentence Game (TTS fill-in-the-blank)
+│   │   ├── SoundMatchScreen.kt          # Sound Match game (hear a word, tap its spelling)
 │   │   ├── PopcornWordsApplication.kt    # App startup & database seeding
 │   │   ├── ui/
 │   │   │   ├── LearnScreen.kt            # Learn mode (tap-to-hear word cards)
+│   │   │   ├── SuccessChime.kt           # Correct-answer chime (synthesized, no audio files)
 │   │   │   └── theme/                    # Material 3 colors, typography, theme
 │   │   └── data/
 │   │       ├── AppDatabase.kt            # Room database configuration

@@ -26,6 +26,7 @@ import com.example.popcornwords.data.DolchSentencesData
 import com.example.popcornwords.data.SentencePrompt
 import com.example.popcornwords.data.WordDao
 import com.example.popcornwords.data.WordEntity
+import com.example.popcornwords.ui.SuccessChime
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.*
@@ -100,6 +101,44 @@ fun GamesMenuScreen(navController: NavController) {
                     )
                 }
             }
+
+            Card(
+                onClick = { navController.navigate("sound_match") },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF2196F3).copy(alpha = 0.15f)),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("🔊", fontSize = 48.sp)
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "Sound Match",
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = Color(0xFF1565C0)
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = "Tap a speaker, listen, and find the matching word!",
+                            fontSize = 14.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Icon(
+                        imageVector = Icons.Default.PlayArrow,
+                        contentDescription = "Play",
+                        tint = Color(0xFF1565C0),
+                        modifier = Modifier.size(36.dp)
+                    )
+                }
+            }
         }
     }
 }
@@ -127,10 +166,13 @@ fun SentenceGameScreen(navController: NavController, wordDao: WordDao) {
         engine
     }
 
+    val chime = remember { SuccessChime() }
+
     DisposableEffect(Unit) {
         onDispose {
             tts.stop()
             tts.shutdown()
+            chime.release()
         }
     }
 
@@ -339,11 +381,15 @@ fun SentenceGameScreen(navController: NavController, wordDao: WordDao) {
                                         feedbackMessage = "Great job! ⭐"
                                         feedbackColor = Color(0xFF4CAF50)
                                         showStar = true
-                                        if (ttsReady) {
-                                            val fullSentence = currentPrompt.template.replace("___", currentPrompt.word)
-                                            tts.speak(fullSentence, TextToSpeech.QUEUE_FLUSH, null, "full_$currentIndex")
-                                        }
+                                        tts.stop() // cut off the prompt if it's still being read
+                                        chime.play()
+                                        val fullSentence = currentPrompt.template.replace("___", currentPrompt.word)
                                         coroutineScope.launch {
+                                            // Let the chime finish, then read the completed sentence.
+                                            delay(chime.durationMs)
+                                            if (ttsReady) {
+                                                tts.speak(fullSentence, TextToSpeech.QUEUE_FLUSH, null, "full_$currentIndex")
+                                            }
                                             delay(1800)
                                             showStar = false
                                             isFilled = false

@@ -128,6 +128,7 @@ fun AppNavigation(speechRecognizer: SpeechRecognizer, wordDao: WordDao, tts: Tex
         composable("learn")            { LearnScreen(navController, wordDao, tts) }
         composable("games")            { GamesMenuScreen(navController) }
         composable("sentence_game")    { SentenceGameScreen(navController, wordDao) }
+        composable("sound_match")      { SoundMatchScreen(navController, wordDao) }
         composable("parent_dashboard") { ParentDashboardScreen(navController, wordDao) }
     }
 }
