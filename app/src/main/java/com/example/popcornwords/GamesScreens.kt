@@ -3,6 +3,8 @@ package com.example.popcornwords
 import android.speech.tts.TextToSpeech
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -10,6 +12,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -282,12 +285,44 @@ fun SentenceGameScreen(navController: NavController, wordDao: WordDao) {
         return
     }
 
+    fun onChoice(choice: String) {
+        if (isFilled || currentPrompt == null) return
+        if (choice.equals(currentPrompt.word, ignoreCase = true)) {
+            isFilled = true
+            feedbackMessage = "Great job! ⭐"
+            feedbackColor = Color(0xFF4CAF50)
+            showStar = true
+            tts.stop() // cut off the prompt if it's still being read
+            chime.play()
+            val fullSentence = currentPrompt.template.replace("___", currentPrompt.word)
+            coroutineScope.launch {
+                // Let the chime finish, then read the completed sentence.
+                delay(chime.durationMs)
+                if (ttsReady) {
+                    tts.speak(fullSentence, TextToSpeech.QUEUE_FLUSH, null, "full_$currentIndex")
+                }
+                delay(1800)
+                showStar = false
+                isFilled = false
+                feedbackMessage = ""
+                if (currentIndex + 1 < roundPrompts.size) {
+                    currentIndex++
+                    choices = buildChoices(roundPrompts[currentIndex].word, activeEntities)
+                } else {
+                    sessionComplete = true
+                }
+            }
+        } else {
+            feedbackMessage = "Almost! Try another word 💪"
+            feedbackColor = Color(0xFF2196F3)
+        }
+    }
+
     // Active Game Screen
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier.fillMaxSize().padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.SpaceBetween
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
             // Top Bar
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -305,112 +340,98 @@ fun SentenceGameScreen(navController: NavController, wordDao: WordDao) {
                 Spacer(modifier = Modifier.size(48.dp))
             }
 
-            // Sentence Card + Hear Again Button
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(horizontal = 8.dp)
-            ) {
-                AnimatedVisibility(visible = feedbackMessage.isNotEmpty()) {
+            // Sentence, Hear Again and the 4 choices as one evenly spaced group, centered in the space
+            // below the top bar. It scrolls when there isn't room (e.g. the phone is sideways).
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                val availableHeight = maxHeight
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState())
+                        .heightIn(min = availableHeight)
+                        .padding(horizontal = 8.dp, vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(20.dp, Alignment.CenterVertically)
+                ) {
+                    // Always takes up its space, so the layout doesn't jump when a message appears
                     Text(
                         text = feedbackMessage,
                         color = feedbackColor,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(bottom = 12.dp)
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 28.dp)
                     )
-                }
 
-                if (currentPrompt != null) {
-                    val displaySentence = if (isFilled) {
-                        currentPrompt.template.replace("___", currentPrompt.word)
-                    } else {
-                        currentPrompt.template.replace("___", "_____")
-                    }
+                    if (currentPrompt != null) {
+                        val displaySentence = if (isFilled) {
+                            currentPrompt.template.replace("___", currentPrompt.word)
+                        } else {
+                            currentPrompt.template.replace("___", "_____")
+                        }
 
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(24.dp),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
-                    ) {
-                        Text(
-                            text = displaySentence,
-                            fontSize = 30.sp,
-                            fontWeight = FontWeight.Bold,
-                            lineHeight = 40.sp,
-                            textAlign = TextAlign.Center,
-                            color = if (isFilled) Color(0xFF4CAF50) else MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.fillMaxWidth().padding(24.dp)
-                        )
-                    }
+                        Card(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(24.dp),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
+                        ) {
+                            Text(
+                                text = displaySentence,
+                                fontSize = 30.sp,
+                                fontWeight = FontWeight.Bold,
+                                lineHeight = 40.sp,
+                                textAlign = TextAlign.Center,
+                                color = if (isFilled) Color(0xFF4CAF50) else MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.fillMaxWidth().padding(24.dp)
+                            )
+                        }
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                        OutlinedButton(
+                            onClick = {
+                                if (ttsReady) {
+                                    val spoken = currentPrompt.template.replace("___", "blank")
+                                    tts.speak(spoken, TextToSpeech.QUEUE_FLUSH, null, "repeat_$currentIndex")
+                                }
+                            },
+                            shape = RoundedCornerShape(20.dp)
+                        ) {
+                            Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = "Hear Again")
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Hear Again", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                        }
 
-                    OutlinedButton(
-                        onClick = {
-                            if (ttsReady) {
-                                val spoken = currentPrompt.template.replace("___", "blank")
-                                tts.speak(spoken, TextToSpeech.QUEUE_FLUSH, null, "repeat_$currentIndex")
-                            }
-                        },
-                        shape = RoundedCornerShape(20.dp)
-                    ) {
-                        Icon(Icons.Default.VolumeUp, contentDescription = "Hear Again")
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text("Hear Again", fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                    }
-                }
-            }
-
-            // Word Choice Buttons (2x2 Grid)
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                choices.chunked(2).forEach { rowChoices ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        rowChoices.forEach { choice ->
-                            Button(
-                                onClick = {
-                                    if (isFilled || currentPrompt == null) return@Button
-                                    if (choice.equals(currentPrompt.word, ignoreCase = true)) {
-                                        isFilled = true
-                                        feedbackMessage = "Great job! ⭐"
-                                        feedbackColor = Color(0xFF4CAF50)
-                                        showStar = true
-                                        tts.stop() // cut off the prompt if it's still being read
-                                        chime.play()
-                                        val fullSentence = currentPrompt.template.replace("___", currentPrompt.word)
-                                        coroutineScope.launch {
-                                            // Let the chime finish, then read the completed sentence.
-                                            delay(chime.durationMs)
-                                            if (ttsReady) {
-                                                tts.speak(fullSentence, TextToSpeech.QUEUE_FLUSH, null, "full_$currentIndex")
-                                            }
-                                            delay(1800)
-                                            showStar = false
-                                            isFilled = false
-                                            feedbackMessage = ""
-                                            if (currentIndex + 1 < roundPrompts.size) {
-                                                currentIndex++
-                                                choices = buildChoices(roundPrompts[currentIndex].word, activeEntities)
-                                            } else {
-                                                sessionComplete = true
-                                            }
-                                        }
-                                    } else {
-                                        feedbackMessage = "Almost! Try another word 💪"
-                                        feedbackColor = Color(0xFF2196F3)
+                        // Word choices: one per row, each with its own speaker so kids can hear the word first
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            choices.forEach { choice ->
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().height(68.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    FilledTonalIconButton(
+                                        onClick = {
+                                            if (ttsReady) tts.speak(choice, TextToSpeech.QUEUE_FLUSH, null, "choice_$choice")
+                                        },
+                                        modifier = Modifier.size(68.dp),
+                                        shape = RoundedCornerShape(20.dp)
+                                    ) {
+                                        Icon(
+                                            Icons.AutoMirrored.Filled.VolumeUp,
+                                            contentDescription = "Hear the word $choice",
+                                            modifier = Modifier.size(32.dp)
+                                        )
                                     }
-                                },
-                                modifier = Modifier.weight(1f).height(76.dp),
-                                shape = RoundedCornerShape(20.dp),
-                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
-                            ) {
-                                Text(choice, fontSize = 26.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                                    Button(
+                                        onClick = { onChoice(choice) },
+                                        modifier = Modifier.weight(1f).fillMaxHeight(),
+                                        shape = RoundedCornerShape(20.dp),
+                                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+                                    ) {
+                                        Text(choice, fontSize = 28.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                                    }
+                                }
                             }
                         }
                     }

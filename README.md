@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/github/v/release/tstytrd/PopcornWords?style=flat-square&color=orange" alt="Latest Release" /></a>
-  <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/badge/Download-APK%20(v2.3.0)-success?style=flat-square&logo=android" alt="Download APK" /></a>
+  <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/badge/Download-APK%20(v2.3.1)-success?style=flat-square&logo=android" alt="Download APK" /></a>
 </p>
 
 <p align="center">
@@ -45,7 +45,8 @@ Parents have full control through a **math-gated dashboard** where they can sele
 - **📝 Sentence Game (fill-in-the-blank):**
   - Choose a round length (**5**, **10**, or **All** active words)
   - Each sentence is read aloud automatically, with a **"Hear Again"** button
-  - Tap the missing sight word from 4 choices, hear a success chime and the full sentence read back, and earn a ⭐ celebration
+  - Tap the missing sight word from 4 choices — each choice has its own 🔊 button so pre-readers can hear the words first
+  - Get it right to hear a success chime and the full sentence read back, and earn a ⭐ celebration
   - A sentence for every one of the 220 Dolch words, using only the words the parent has turned on
 - **🔊 Sound Match (listen-and-match):**
   - 5 speakers on the left, 5 spelled-out words on the right
