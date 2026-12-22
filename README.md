@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/github/v/release/tstytrd/PopcornWords?style=flat-square&color=orange" alt="Latest Release" /></a>
-  <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/badge/Download-APK%20(v2.3.1)-success?style=flat-square&logo=android" alt="Download APK" /></a>
+  <a href="https://github.com/tstytrd/PopcornWords/releases/latest"><img src="https://img.shields.io/badge/Download-APK%20(v2.4.0)-success?style=flat-square&logo=android" alt="Download APK" /></a>
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@ Parents have full control through a **math-gated dashboard** where they can sele
 - **Self-Paced Exploration** — Allows kids to familiarize themselves with vocabulary before practicing
 
 ### 🎮 Games
-- **Games Hub** — a menu of sight-word games: the Sentence Game and Sound Match
+- **Games Hub** — a menu of sight-word games: the Sentence Game, Sound Match, and Word Search
 - **📝 Sentence Game (fill-in-the-blank):**
   - Choose a round length (**5**, **10**, or **All** active words)
   - Each sentence is read aloud automatically, with a **"Hear Again"** button
@@ -54,6 +54,13 @@ Parents have full control through a **math-gated dashboard** where they can sele
   - Wrong picks get a gentle shake and an encouraging "Try another word", never a penalty
   - Sound-alike words (like *to / two* or *no / know*) never appear on the same board
   - Match all 5 for a ⭐ celebration, then play again with a fresh board
+- **🔍 Word Search (3 levels):**
+  - **Level 1:** 5 words on a 6×6 grid, across and down only
+  - **Level 2:** 10 words on an 8×8 grid, adding a diagonal
+  - **Level 3:** 20 words on a 10×10 grid, both diagonals and harder grade-level words
+  - Slide a finger across the letters — the highlight snaps to straight lines, and a found word gets a red circle, is crossed off the list, and is read aloud with a chime
+  - Scrollable word list with a 🔊 next to every word, so pre-readers know what to look for
+  - Words are never spelled backwards, and puzzles only use the words the parent has turned on
 
 ### 🎤 Speech-Powered Practice
 - **Hold-to-talk microphone button** — press and hold to speak, release to submit
@@ -123,6 +130,7 @@ PopcornWords/
 │   │   ├── MainActivity.kt              # Navigation, Main Menu, Practice, and Parent Dashboard
 │   │   ├── GamesScreens.kt              # Games Menu & Sentence Game (TTS fill-in-the-blank)
 │   │   ├── SoundMatchScreen.kt          # Sound Match game (hear a word, tap its spelling)
+│   │   ├── WordSearchScreen.kt          # Word Search game (levels, drag-to-find grid, word list)
 │   │   ├── PopcornWordsApplication.kt    # App startup & database seeding
 │   │   ├── ui/
 │   │   │   ├── LearnScreen.kt            # Learn mode (tap-to-hear word cards)
@@ -133,7 +141,8 @@ PopcornWords/
 │   │       ├── WordDao.kt                # Data access queries
 │   │       ├── WordEntity.kt             # Word schema (word, grade, enabled, tricky, stats)
 │   │       ├── DolchWordsData.kt         # Complete 220 Dolch words by grade
-│   │       └── DolchSentencesData.kt     # Fill-in-the-blank sentences for all 220 Dolch words
+│   │       ├── DolchSentencesData.kt     # Fill-in-the-blank sentences for all 220 Dolch words
+│   │       └── WordSearchGenerator.kt    # Word Search levels and puzzle generator
 │   ├── res/
 │   │   ├── drawable/
 │   │   │   └── popcorn_logo.jpg          # App logo (in-app display)
